@@ -107,6 +107,9 @@ body[data-m=play].lock{cursor:none}
 .touch #cx{top:calc(50% + 20px)}
 @media (min-aspect-ratio:1/1){#title h1{font-size:clamp(34px,8.2vh,84px);padding-top:5vh}#title h1 br{display:none}}
 #title h1{color:#dfe6ee;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+#more{pointer-events:auto;flex:none;display:flex;align-items:center;gap:9px;min-height:52px;padding:6px 20px 6px 6px;border-radius:99px;background:#e9ece8;color:#111;font-size:15px;font-weight:800;line-height:1.2;letter-spacing:0;text-indent:0;text-decoration:none;text-shadow:none;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#more img{width:40px;height:40px;border-radius:50%;background:#fff}#more:focus-visible{outline:3px solid #2f6fde;outline-offset:2px}
+@media(max-height:480px){#more{min-height:44px}#more img{width:34px;height:34px}}
 </style>
 <script>/* アクセス解析（Vercel）。開かれた回数だけを数え、入力した内容は送らない */if(location.protocol==='https:'){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var p=/^(start|go|again|next)$/.test(b.id)?'/play':/^(share|xs)$/.test(b.id)||b.classList.contains('share')?'/share':'';if(p)va('pageview',{route:p,path:p})},true)}</script>
 </head>
@@ -123,7 +126,7 @@ body[data-m=play].lock{cursor:none}
   <div id="act"><button class="act" id="call">呼ぶ</button><button class="act" id="ctx">突き<br>飛ばす</button><button class="act" id="use">使う</button></div>
 </div>
 <section class="screen dim" id="clear" hidden><h2>救助達成</h2><p class="rank"></p><dl id="res"></dl><div class="row"><button class="main" id="next">次の店へ</button><span class="two"><button class="sub share">結果をXでシェア</button><button class="sub pic" hidden>画像を保存</button></span></div></section>
-<section class="screen dim" id="over" hidden><h2>感染した</h2><p id="ot"></p><div class="row"><button class="main" id="again">もう一度</button><span class="two"><button class="sub share">結果をXでシェア</button><button class="sub pic" hidden>画像を保存</button></span></div></section>
+<section class="screen dim" id="over" hidden><h2>感染した</h2><p id="ot"></p><div class="row"><button class="main" id="again">もう一度</button><span class="two"><button class="sub share">結果をXでシェア</button><button class="sub pic" hidden>画像を保存</button></span></div><a id="more" href="https://app-lab-tau.vercel.app/?from=konbini-zonbi"><img src="/cat.jpg" alt="" width="40" height="40">ほかのアプリを見る</a></section>
 <section class="screen dim" id="pause" hidden><button class="main" id="resume">再開する</button><button class="sub" id="quit">タイトルへ</button></section>
 <div id="toast" role="status"></div>
 <script>
@@ -4616,6 +4619,8 @@ addEventListener('keyup', (e) => { inp.k.delete(e.key.length === 1 ? e.key.toLow
 for (const n of ['contextmenu', 'gesturestart', 'dblclick', 'selectstart', 'dragstart']) document.addEventListener(n, (e) => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }); addEventListener('blur', pause);
 $('#start').addEventListener('click', () => { run = { n: 1, dead: 0, sold: 0, time: 0 }; lock(); enter(1); }); $('#next').addEventListener('click', () => { lock(); enter(G.n + 1); }); $('#again').addEventListener('click', () => { lock(); enter(G.n); }); $('#resume').addEventListener('click', () => { snd.on(); show('play'); lock(); }); $('#quit').addEventListener('click', title);
+$('#more').addEventListener('click', () => { if (window.va) va('pageview', { route: '/more', path: '/more' }); });
+$('#more').addEventListener('keydown', (e) => e.stopPropagation()); // Enterでリトライにならないように
 $('#mute').addEventListener('click', (e) => { snd.on(); snd.toggle(); e.currentTarget.blur(); }); $('#pz').addEventListener('click', pause); document.querySelectorAll('.pic').forEach((b) => b.addEventListener('click', sendPhoto)); document.querySelectorAll('.share').forEach((b) => b.addEventListener('click', share));
 
 /* ===== 毎フレーム ===== */
